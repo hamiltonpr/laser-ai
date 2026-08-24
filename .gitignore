@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Local dashboard state
+dashboard/dashboard_prefs.json
+
+# Nested git repo inside assets (track files, not submodule)
+assets/Lasers/.git/
+
+# OS / editor
+.DS_Store
+*.swp

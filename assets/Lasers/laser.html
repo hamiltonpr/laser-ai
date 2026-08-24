@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Stereo Camera Laser Targeting System</title>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      margin: 0;
+      background: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 40px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+
+    header p {
+      margin-top: 10px;
+      color: #d1d5db;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .overview {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 40px;
+    }
+
+    .overview h2 {
+      margin-top: 0;
+    }
+
+    .phases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .phase {
+      background: white;
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    .phase.training {
+      border-top: 8px solid #15803d;
+    }
+
+    .phase.runtime {
+      border-top: 8px solid #1d4ed8;
+    }
+
+    .phase h2 {
+      margin-top: 0;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+
+    .step {
+      border-left: 4px solid #ddd;
+      padding-left: 20px;
+      margin-bottom: 30px;
+    }
+
+    .training .step {
+      border-color: #22c55e;
+    }
+
+    .runtime .step {
+      border-color: #3b82f6;
+    }
+
+    .step h3 {
+      margin-bottom: 10px;
+    }
+
+    .code {
+      background: #111827;
+      color: #d1fae5;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: Consolas, monospace;
+      margin-top: 12px;
+    }
+
+    .section {
+      background: white;
+      margin-top: 40px;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #666;
+    }
+
+    @media (max-width: 1000px) {
+      .phases {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AI Stereo Camera Laser Targeting System</h1>
+  <p>Two-camera AI mapping system for galvanometer laser targeting</p>
+  <p style="margin-top:18px"><a href="./how-it-works.html" style="color:#6dff4a;text-decoration:none;font-weight:600;letter-spacing:0.04em">▶ How it works — visual walkthrough</a></p>
+</header>
+
+<div class="container">
+
+  <section class="overview">
+    <h2>Project Overview</h2>
+
+    <p>
+      This project is a stereo-camera-based laser targeting system using:
+    </p>
+
+    <ul>
+      <li>Two synchronized cameras</li>
+      <li>General object recognition</li>
+      <li>Custom target filtering</li>
+      <li>A trained AI mapping model</li>
+      <li>A galvanometer-controlled laser</li>
+    </ul>
+
+    <p>
+      The system learns how to convert stereo camera coordinates into
+      galvanometer aiming coordinates and distance values.
+    </p>
+
+    <div class="code">
+Input:
+(x1, y1, x2, y2)
+
+Output:
+(galvo_x, galvo_y, distance)
+    </div>
+  </section>
+
+  <div class="phases">
+
+    <!-- PHASE 1 -->
+    <section class="phase training">
+
+      <h2>PHASE 1 — TRAINING</h2>
+      <div class="subtitle">
+        Data Collection & AI Model Training
+      </div>
+
+      <div class="step">
+        <h3>1. Choose Known Galvanometer Position</h3>
+        <p>
+          Select a known galvanometer X/Y position and distance value.
+        </p>
+
+        <div class="code">
+(galvo_x, galvo_y, distance)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>2. Point Laser</h3>
+        <p>
+          The galvanometer physically points the laser at the selected spot.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>3. Cameras Observe Laser Dot</h3>
+        <p>
+          Both cameras observe the same laser dot simultaneously.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>4. Detect Laser Dot</h3>
+        <p>
+          Extract laser coordinates from both camera feeds.
+        </p>
+
+        <div class="code">
+Camera 1 → (x1, y1)
+Camera 2 → (x2, y2)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>5. Create Training Sample</h3>
+
+        <div class="code">
+Input:
+(x1, y1, x2, y2)
+
+Target:
+(galvo_x, galvo_y, distance)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>6. AI Predicts Output</h3>
+
+        <div class="code">
+Predicted:
+(predicted_gx, predicted_gy, predicted_distance)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>7. Compute Error</h3>
+        <p>
+          Compare predicted values with known ground-truth values.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>8. Update Model</h3>
+        <p>
+          Use backpropagation and optimization to improve predictions.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>9. Repeat Across Many Positions</h3>
+        <p>
+          Build a large dataset to improve robustness and accuracy.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- PHASE 2 -->
+    <section class="phase runtime">
+
+      <h2>PHASE 2 — RUNTIME</h2>
+      <div class="subtitle">
+        Live Object Detection & Laser Targeting
+      </div>
+
+      <div class="step">
+        <h3>1. Capture Scene</h3>
+        <p>
+          Two cameras observe the environment from different angles.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>2. General Object Recognition</h3>
+        <p>
+          Run object recognition independently on both camera feeds.
+        </p>
+
+        <ul>
+          <li>cat</li>
+          <li>dog</li>
+          <li>chair</li>
+          <li>person</li>
+        </ul>
+      </div>
+
+      <div class="step">
+        <h3>3. Target Filtering</h3>
+        <p>
+          Keep only desired object classes.
+        </p>
+
+        <div class="code">
+cat = keep
+chair = ignore
+cow = ignore
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>4. Stereo Object Matching</h3>
+        <p>
+          Match objects detected in Camera 1 with the same objects in Camera 2.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>5. Extract Stereo Coordinates</h3>
+
+        <div class="code">
+(x1, y1, x2, y2)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>6. Trained AI Mapping Model</h3>
+
+        <div class="code">
+Input:
+(x1, y1, x2, y2)
+
+Output:
+(galvo_x, galvo_y, distance)
+        </div>
+      </div>
+
+      <div class="step">
+        <h3>7. Command Galvanometer</h3>
+        <p>
+          Send predicted coordinates and distance to the laser system.
+        </p>
+      </div>
+
+      <div class="step">
+        <h3>8. Laser Targets Object</h3>
+        <p>
+          The laser physically points at the detected target.
+        </p>
+      </div>
+
+    </section>
+
+  </div>
+
+  <section class="section">
+    <h2>Core System Idea</h2>
+
+    <p>
+      Traditional stereo systems often use explicit calibration equations,
+      triangulation math, and geometric transformations.
+    </p>
+
+    <p>
+      This project instead trains an AI model to directly learn:
+    </p>
+
+    <div class="code">
+Stereo Camera Coordinates
+            ↓
+AI Mapping Model
+            ↓
+Galvanometer Coordinates + Distance
+    </div>
+
+    <p>
+      The AI learns the spatial relationship through real-world examples.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Hardware Components</h2>
+
+    <ul>
+      <li>Stereo camera pair</li>
+      <li>General object recognition hardware</li>
+      <li>NVIDIA Jetson Nano / Orin or similar hardware</li>
+      <li>Galvanometer mirror system</li>
+      <li>Laser module</li>
+      <li>Distance/focus adjustment system</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Potential Future Improvements</h2>
+
+    <ul>
+      <li>Better stereo object matching</li>
+      <li>Object tracking between frames</li>
+      <li>Confidence scoring</li>
+      <li>Temporal smoothing</li>
+      <li>Bounding-box or segmentation-based targeting</li>
+      <li>GPU acceleration and TensorRT optimization</li>
+      <li>Parallel camera inference pipelines</li>
+    </ul>
+  </section>
+
+</div>
+
+<footer>
+  AI Stereo Camera → Galvanometer Mapping System
+</footer>
+
+</body>
+</html>
